@@ -402,20 +402,10 @@ mongoose
 
     // Setup reservation system after DB connection
     await setupReservationSystem();
-    
-    async function updatePassword() {
-      try {
-        // Update the password
-        await User.updateOne({ email: "moataz.noaman12@gmail.com" }, {
-          password: await bcrypt.hash('QTJKLas4321', 12)
-        });
-      } catch (error) {
-        console.error('Error updating or comparing password:', error);
-      }
-    }
-    
-    updatePassword();
-    
+
+
+
+
 
 
     console.log("🚀 Reservation System fully initialized");
@@ -545,7 +535,7 @@ server.listen(process.env.PORT, () => {
   `);
 });
 
-console.log("MONGO_URI:", process.env.MONGO_URI);
+
 console.log("PORT:", process.env.PORT);
 
 export default app;
